@@ -241,12 +241,12 @@ def build_on_ascend_platform():
                     "-O2",
                     "-std=c++20",
                     f"--npu-arch={arch}",
-                    "-DDEEP_SELECT_IS_BUILD_ON_ASCEND",
+                    "-DDEEP_SELECT_IS_BUILD_ON_ASCEND", "-DKERUTILS_IS_BUILD_ON_ASCEND",
                     "-Wno-deprecated-declarations",
                     f"-D_GLIBCXX_USE_CXX11_ABI={int(torch.compiled_with_cxx11_abi())}",
                     # `kernel_operator.h` lives here; kerutils' common.h detects it to flip
                     # KERUTILS_IS_BUILD_ON_ASCEND on.
-                    "-isystem", str(Path(asc_home) / "aarch64-linux" / "asc" / "include"),
+                    "-isystem", str(Path(asc_home) / "x86_64-linux" / "asc" / "include"),
                     "-isystem", str(torch_npu_root / "include"),
                     "-isystem", str(torch_npu_root / "include/third_party/acl/inc"),
                     # Disable argument preload at the beginning of kernels to avoid a hardware bug
@@ -256,7 +256,7 @@ def build_on_ascend_platform():
             extra_link_args=[
                 "-Wl,-Bsymbolic-functions",
                 # Otherwise the linker complains about "undefined symbol: ReportAscendProf" in CANN 9.2.0
-                str(Path(asc_home) / "aarch64-linux" / "lib64" / "libascendc_runtime.a"),
+                str(Path(asc_home) / "x86_64-linux" / "lib64" / "libascendc_runtime.a"),
             ],
         )
     ]
